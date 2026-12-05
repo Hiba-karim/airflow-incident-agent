@@ -57,3 +57,9 @@ I do not yet have a strong reason to split the investigation into multiple agent
 I will compare this approach with a simpler baseline using a single LLM call.
 
 **Success criterion:** The tool-using agent achieves better root-cause accuracy at an acceptable cost per incident.
+
+##  D8. Collecting task states from saved files containing tasks status provided by Aiflow API 
+
+I chose this intermediate step to provide the agent with ground-truth task states  collected directly from Airflow. This gives the LLM factual execution metadata to rely on during its investigation, reducing the risk of hallucinations.  Additionally, saving the results to files makes investigations reproducible, even when the local Airflow instance is no longer running.
+
+**Success criterion:**  The saved task states match Airflow's API responses, and the agent can investigate using these files without requiring an active Airflow instance.
